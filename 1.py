@@ -54,7 +54,14 @@ def show_statistics(names, scores):
 
 
 def show_ranking(names, scores):
-    pass
+    if len(scores) == 0:
+        print("请先输入成绩数据。")
+        return
+
+    order = np.argsort(scores)[::-1]
+    print("成绩排名：")
+    for rank, index in enumerate(order, start=1):
+        print(f"第{rank}名：{names[index]}  {scores[index]:g}分")
 
 
 def show_distribution(scores):
@@ -77,7 +84,34 @@ def show_distribution(scores):
 
 
 def search_student(names, scores):
-    pass
+    if len(scores) == 0:
+        print("请先输入成绩数据。")
+        return
+
+    name = input("请输入要查询的学生姓名：").strip()
+    found = False
+
+    for i in range(len(names)):
+        if names[i] == name:
+            score = scores[i]
+            if score >= 90:
+                level = "优秀"
+            elif score >= 80:
+                level = "良好"
+            elif score >= 70:
+                level = "中等"
+            elif score >= 60:
+                level = "及格"
+            else:
+                level = "不及格"
+
+            print(f"姓名：{names[i]}")
+            print(f"成绩：{score:g}")
+            print(f"等级：{level}")
+            found = True
+
+    if not found:
+        print("没有找到该学生。")
 
 
 def show_menu():
