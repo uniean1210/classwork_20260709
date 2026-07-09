@@ -2,11 +2,55 @@ import numpy as np
 
 
 def input_scores():
-    pass
+    while True:
+        try:
+            count = int(input("请输入学生人数："))
+            if count > 0:
+                break
+            print("学生人数必须大于0。")
+        except ValueError:
+            print("请输入整数。")
+
+    names = []
+    score_list = []
+
+    for i in range(count):
+        while True:
+            name = input(f"请输入第{i + 1}个学生姓名：").strip()
+            if name:
+                break
+            print("姓名不能为空。")
+
+        while True:
+            try:
+                score = float(input("请输入成绩："))
+                if 0 <= score <= 100:
+                    break
+                print("成绩应在0到100之间。")
+            except ValueError:
+                print("请输入正确的成绩。")
+
+        names.append(name)
+        score_list.append(score)
+
+    print("成绩数据录入完成。")
+    return names, np.array(score_list)
 
 
 def show_statistics(names, scores):
-    pass
+    if len(scores) == 0:
+        print("请先输入成绩数据。")
+        return
+
+    highest_index = np.argmax(scores)
+    lowest_index = np.argmin(scores)
+    pass_rate = np.sum(scores >= 60) / len(scores) * 100
+
+    print(f"学生人数：{len(scores)}")
+    print(f"平均成绩：{np.mean(scores):.2f}")
+    print(f"最高成绩：{scores[highest_index]:g}（{names[highest_index]}）")
+    print(f"最低成绩：{scores[lowest_index]:g}（{names[lowest_index]}）")
+    print(f"及格率：{pass_rate:.2f}%")
 
 
 def show_ranking(names, scores):
@@ -14,7 +58,22 @@ def show_ranking(names, scores):
 
 
 def show_distribution(scores):
-    pass
+    if len(scores) == 0:
+        print("请先输入成绩数据。")
+        return
+
+    excellent = np.sum(scores >= 90)
+    good = np.sum((scores >= 80) & (scores < 90))
+    medium = np.sum((scores >= 70) & (scores < 80))
+    pass_count = np.sum((scores >= 60) & (scores < 70))
+    fail = np.sum(scores < 60)
+
+    print("成绩分布：")
+    print(f"优秀（90-100）：{excellent}人")
+    print(f"良好（80-89）：{good}人")
+    print(f"中等（70-79）：{medium}人")
+    print(f"及格（60-69）：{pass_count}人")
+    print(f"不及格（0-59）：{fail}人")
 
 
 def search_student(names, scores):
